@@ -1,0 +1,451 @@
+```html
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#16081f;
+  overflow-x:hidden;
+  font-family:sans-serif;
+}
+
+/* LOCK */
+
+#lock-screen{
+
+  position:fixed;
+  inset:0;
+
+  z-index:9999;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    #f8d5e5,
+    #f3d8ea,
+    #fff1f7
+  );
+}
+
+.lock-container{
+
+  width:90%;
+  max-width:320px;
+
+  padding:30px;
+
+  border-radius:28px;
+
+  background:
+  rgba(255,255,255,.2);
+
+  backdrop-filter:blur(14px);
+
+  border:
+  1px solid rgba(255,255,255,.3);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,.15);
+
+  text-align:center;
+}
+
+.title{
+
+  color:#6f2c63;
+
+  margin-bottom:24px;
+}
+
+.dots{
+
+  display:flex;
+  justify-content:center;
+
+  gap:14px;
+
+  margin-bottom:24px;
+}
+
+.dot{
+
+  width:14px;
+  height:14px;
+
+  border-radius:50%;
+
+  border:
+  2px solid #7d3c73;
+}
+
+.dot.active{
+  background:#7d3c73;
+}
+
+.keyboard{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(3,1fr);
+
+  gap:12px;
+}
+
+.key{
+
+  border:none;
+
+  aspect-ratio:1;
+
+  border-radius:50%;
+
+  background:#fff2f8;
+
+  font-size:22px;
+  font-weight:bold;
+
+  color:#6f2c63;
+
+  cursor:pointer;
+}
+
+.clear{
+  font-size:18px;
+}
+
+/* VIDEO */
+
+#video-screen{
+
+  position:fixed;
+  inset:0;
+
+  background:black;
+
+  z-index:8000;
+
+  display:none;
+}
+
+#main-video{
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+}
+
+
+
+
+
+/* SCRAPBOOK */
+
+#scrapbook{
+
+  display:none;
+
+  position:relative;
+
+  width:100%;
+  max-width:430px;
+
+  margin:auto;
+
+  aspect-ratio:1080 / 5000;
+
+  background-image:
+  url('https://res.cloudinary.com/dgwjyahsn/image/upload/v1780602146/jess_web_zu6icj.png');
+
+  background-size:100% auto;
+
+  background-repeat:no-repeat;
+
+  background-position:top center;
+}
+
+/* YOUTUBE */
+
+.youtube-box{
+
+  position:absolute;
+
+  top:12.05%;
+  left:13.20%;
+
+  width:23%;
+
+  height:4%;
+
+  overflow:hidden;
+
+  border-radius:8px;
+
+  background:black;
+}
+
+.youtube-box iframe{
+
+  width:100%;
+  height:100%;
+
+  border:none;
+}
+
+/* COUNTER */
+
+.counter-container{
+
+  position:absolute;
+
+  bottom:10.45%;
+  left:3.70%;
+
+  width:42%;
+  height:75px;
+
+  background:#fff7fb;
+
+  border-radius:10px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-around;
+
+  padding:0 10px;
+
+  box-shadow:
+  0 2px 10px rgba(0,0,0,.08);
+}
+
+
+
+.counter-number{
+
+  font-size:22px;
+
+  font-weight:900;
+
+  color:#B76E8A;
+
+  line-height:1;
+}
+
+.counter-label{
+
+  margin-top:4px;
+
+  font-size:9px;
+
+  font-weight:700;
+
+  letter-spacing:1px;
+
+  color:#7A3E57;
+
+  width:100%;
+
+  text-align:center;
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+  .counter-box{
+    height:52px;
+  }
+
+  .counter-number{
+    font-size:20px;
+  }
+
+}
+.qr-link{
+
+  position:absolute;
+
+  bottom:1%;
+  left:45%;
+}
+
+.qr-code{
+
+  width:90px;
+
+  aspect-ratio:1;
+
+  object-fit:cover;
+
+  border-radius:10px;
+
+  box-shadow:
+  0 4px 12px rgba(0,0,0,.15);
+}
+
+</style>
+
+<div id="lock-screen">
+
+  <div class="lock-container">
+
+    <h2 class="title">
+      For My Beautiful Girl 💜
+    </h2>
+
+    <div class="dots">
+
+      <div class="dot" id="d-0"></div>
+      <div class="dot" id="d-1"></div>
+      <div class="dot" id="d-2"></div>
+      <div class="dot" id="d-3"></div>
+
+    </div>
+
+    <div class="keyboard">
+
+      <button class="key" onclick="pressKey(1)">1</button>
+      <button class="key" onclick="pressKey(2)">2</button>
+      <button class="key" onclick="pressKey(3)">3</button>
+
+      <button class="key" onclick="pressKey(4)">4</button>
+      <button class="key" onclick="pressKey(5)">5</button>
+      <button class="key" onclick="pressKey(6)">6</button>
+
+      <button class="key" onclick="pressKey(7)">7</button>
+      <button class="key" onclick="pressKey(8)">8</button>
+      <button class="key" onclick="pressKey(9)">9</button>
+
+      <button class="key clear" onclick="pressKey('C')">⌫</button>
+
+      <button class="key" onclick="pressKey(0)">0</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="video-screen">
+
+  <video
+    id="main-video"
+    playsinline
+    preload="auto"
+  ></video>
+
+  
+
+</div>
+
+<div id="scrapbook">
+
+  <div class="youtube-box">
+
+    <iframe
+      src="https://www.youtube.com/embed/n1Hzf_is8tI?autoplay=1&mute=1&controls=1&loop=1&playlist=n1Hzf_is8tI"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+  <div class="counter-container">
+
+    <div class="counter-box">
+
+      <div class="counter-number" id="weeks">
+        00
+      </div>
+
+      <div class="counter-label">
+        WEEKS
+      </div>
+
+    </div>
+
+    <div class="counter-box">
+
+      <div class="counter-number" id="days">
+        00
+      </div>
+
+      <div class="counter-label">
+        DAYS
+      </div>
+
+    </div>
+
+    <div class="counter-box">
+
+      <div class="counter-number" id="hours">
+        00
+      </div>
+
+      <div class="counter-label">
+        HOURS
+      </div>
+
+    </div>
+
+  </div><a 
+  href="https://heyzine.com/flip-book/af34511b5d.html"
+  target="_blank"
+  class="qr-link"
+>
+
+  <img
+    src="https://cdnc.heyzine.com/flip-book/qr-code/af34511b5d-277803.png"
+    class="qr-code"
+  >
+
+</a>
+
+</div>
+
+<script>
+
+
+      diff / (1000*60*60*24*7)
+    );
+
+    const days =
+    Math.floor(
+      diff / (1000*60*60*24)
+    );
+
+    const hours =
+    Math.floor(
+      diff / (1000*60*60)
+    );
+
+    document.getElementById(
+      "weeks"
+    ).innerText = weeks;
+
+    document.getElementById(
+      "days"
+    ).innerText = days;
+
+    document.getElementById(
+      "hours"
+    ).innerText = hours;
+  }
+
+  updateCounter();
+
+  setInterval(updateCounter,60000);
+}
+
+</script>
+```
